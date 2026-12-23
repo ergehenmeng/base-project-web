@@ -15,22 +15,16 @@
           <el-radio label="开启" :value="true"></el-radio>
           <el-radio label="关闭" :value="false"></el-radio>
         </el-radio-group>
-        <QuestionTip content="注意：针对执行频率高且业务逻辑简单的定时任务建议关闭日志记录"/>
+        <QuestionTip content="注意：针对执行频率高且业务逻辑简单的定时任务建议关闭日志记录" />
       </el-form-item>
-      <el-form-item label="类名" prop="beanName" class="w450">
-        <el-input v-model="formData.beanName" show-word-limit maxlength="30" disabled />
-      </el-form-item>
-      <el-form-item label="方法名" prop="methodName" class="w450">
-        <el-input v-model="formData.methodName" show-word-limit maxlength="30" disabled />
-      </el-form-item>
-      <el-form-item label="方法入参" prop="args" class="w450">
-        <el-input type="textarea" :autosize="{ minRows: 2, maxRows: 4 }" v-model="formData.args" maxlength="300" show-word-limit />
+      <el-form-item label="调用参数配置" prop="invokeArgs" class="w450">
+        <el-input type="textarea" :autosize="{ minRows: 2, maxRows: 4 }" v-model="formData.invokeArgs" maxlength="300" show-word-limit />
       </el-form-item>
       <el-form-item label="cron表达式" prop="cronExpression" class="w450">
         <el-input v-model="formData.cronExpression" maxlength="50" show-word-limit />
       </el-form-item>
-      <el-form-item label="报警邮箱" prop="alarmEmail" class="w450">
-        <el-input v-model="formData.alarmEmail" maxlength="30" show-word-limit />
+      <el-form-item label="报警通知人" prop="alarmNotifier" class="w450">
+        <el-input v-model="formData.alarmNotifier" maxlength="50" show-word-limit /><QuestionTip content="注意：企业微信使用手机号通知、飞书或钉钉使用userId通知" />
       </el-form-item>
       <el-form-item label="锁时间(ms)" prop="lockTime" class="w450">
         <el-input v-model="formData.lockTime" maxlength="10" show-word-limit placeholder="30000~3600000ms之间" onkeyup="this.value=this.value.replace(/\D/g,'')" />
@@ -51,7 +45,7 @@
 <script setup>
 import { updateApi } from '@/api/config/task';
 import { successMsg } from '@/utils/message';
-import QuestionTip from '@/components/QuestionTip.vue'
+import QuestionTip from '@/components/QuestionTip.vue';
 
 const loading = ref(false);
 const formDataRef = ref();
@@ -62,9 +56,8 @@ const formRules = reactive({
   title: [{ required: true, message: '任务名称不能为空', trigger: 'blur' }],
   state: [{ required: true, message: '状态不能为空', trigger: 'change' }],
   log: [{ required: true, message: '日志不能为空', trigger: 'change' }],
-  beanName: [{ required: true, message: '类名不能为空', trigger: 'blur' }],
-  methodName: [{ required: true, message: '方法名不能为空', trigger: 'blur' }],
-  alarmEmail: [{ required: true, message: '报警邮箱不能为空', trigger: 'blur' }],
+  invokeArgs: [{ required: true, message: '调用参数配置不能为空', trigger: 'blur' }],
+  alarmNotifier: [{ required: true, message: '报警通知人不能为空', trigger: 'blur' }],
   lockTime: [
     { required: true, message: '锁时间不能为空', trigger: 'blur' },
     {
@@ -86,11 +79,9 @@ const formData = ref({
   title: null,
   state: null,
   log: null,
-  beanName: '',
-  methodName: '',
-  args: '',
+  invokeArgs: '',
   cronExpression: '',
-  alarmEmail: '',
+  alarmNotifier: '',
   lockTime: 30000,
   remark: ''
 });
@@ -107,11 +98,9 @@ const resetForm = () => {
     title: null,
     state: null,
     log: null,
-    beanName: '',
-    methodName: '',
-    args: '',
+    invokeArgs: '',
     cronExpression: '',
-    alarmEmail: '',
+    alarmNotifier: '',
     lockTime: 30000,
     remark: ''
   };

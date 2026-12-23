@@ -18,13 +18,11 @@
     </div>
     <div class="content-main">
       <el-table :data="pageData" style="width: 100%" stripe v-loading="loading" max-height="650" show-overflow-tooltip>
-        <el-table-column prop="beanName" label="类名" :formatter="formatter" min-width="200" />
-        <el-table-column prop="methodName" label="方法名" min-width="150"/>
-        <el-table-column prop="args" label="方法入参" min-width="150"/>
-        <el-table-column prop="state" label="执行结果" :formatter="formatter" width="120"/>
-        <el-table-column prop="startTime" label="执行时间" width="180"/>
-        <el-table-column prop="elapsedTime" label="任务耗时(ms)" width="150"/>
-        <el-table-column prop="ip" label="机器IP" width="150"/>
+        <el-table-column prop="invokeArgs" label="调用参数配置" :formatter="formatter" min-width="300" />
+        <el-table-column prop="state" label="执行结果" :formatter="formatter" width="120" />
+        <el-table-column prop="startTime" label="执行时间" width="180" />
+        <el-table-column prop="elapsedTime" label="任务耗时(ms)" width="150" />
+        <el-table-column prop="ip" label="机器IP" width="150" />
         <el-table-column label="操作" width="100">
           <template #default="scope">
             <el-button v-has-perm="'eoa0'" v-show="!scope.row.state" :icon="Document" @click="handleDetail(scope.row.errorMsg)" link title="详情"></el-button>
