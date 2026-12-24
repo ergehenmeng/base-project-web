@@ -34,7 +34,7 @@
         <el-table-column prop="lockTime" label="锁时间(ms)" width="100" :formatter="formatter" />
         <el-table-column prop="updateTime" label="更新时间" width="170" />
         <el-table-column prop="remark" label="备注信息" min-width="100" />
-        <el-table-column label="操作" fixed="right" width="100">
+        <el-table-column label="操作" fixed="right" width="150">
           <template #header>
             <span>操作<QuestionTip content="注意：所有任务均由开发人员手动配置，修改后需刷新才生效" /></span>
           </template>
@@ -43,6 +43,7 @@
             <el-button v-has-perm="'KOR0'" @click="handleExecute(scope.row)" link title="执行定时任务">
               <Execute></Execute>
             </el-button>
+            <el-button v-has-perm="'5OR0'" type="info" :icon="Expand" @click="handleLog(scope.row)" link title="执行日志"></el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -62,13 +63,14 @@
 </template>
 <script setup>
 import { executeApi, listPageApi, refreshApi } from '@/api/config/task';
-import { Edit, Refresh } from '@element-plus/icons-vue';
+import { Edit, Expand, Refresh } from '@element-plus/icons-vue';
 import usePermStore from '@/store/perm';
 import SmsForm from './TaskForm.vue';
 import { confirmMsg, successMsg } from '@/utils/message.js';
 import Execute from '@/components/icon/Execute.vue';
 import QuestionTip from '@/components/QuestionTip.vue';
 import { renderMsg } from '@/utils/common.js';
+import { pushRouter } from '@/utils/useRouteParam.js';
 
 const permStore = usePermStore();
 const loading = ref(false);
@@ -123,6 +125,10 @@ const search = () => {
 onMounted(() => {
   getPage();
 });
+
+const handleLog = (row) => {
+  pushRouter('/log/task', {'queryName': row.invokeArgs});
+};
 
 const handleEdit = (row) => {
   formRef.value.openDialog(row);

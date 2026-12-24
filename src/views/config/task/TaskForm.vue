@@ -10,12 +10,14 @@
           <el-radio label="禁用" :value="false"></el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="日志记录" prop="log">
+      <el-form-item prop="log">
+        <template #label
+          ><span>日志记录<QuestionTip content="注意：针对执行频率高且业务逻辑简单的定时任务建议关闭日志记录" /> </span
+        ></template>
         <el-radio-group v-model="formData.log">
           <el-radio label="开启" :value="true"></el-radio>
           <el-radio label="关闭" :value="false"></el-radio>
         </el-radio-group>
-        <QuestionTip content="注意：针对执行频率高且业务逻辑简单的定时任务建议关闭日志记录" />
       </el-form-item>
       <el-form-item label="调用参数配置" prop="invokeArgs" class="w450">
         <el-input type="textarea" :autosize="{ minRows: 2, maxRows: 4 }" v-model="formData.invokeArgs" maxlength="300" show-word-limit />
@@ -24,7 +26,8 @@
         <el-input v-model="formData.cronExpression" maxlength="50" show-word-limit />
       </el-form-item>
       <el-form-item label="报警通知人" prop="alarmNotifier" class="w450">
-        <el-input v-model="formData.alarmNotifier" maxlength="50" show-word-limit /><QuestionTip content="注意：企业微信使用手机号通知、飞书或钉钉使用userId通知" />
+        <template #label><span>报警通知人<QuestionTip content="注意：企业微信使用手机号通知、飞书或钉钉使用userId通知" /> </span></template>
+        <el-input v-model="formData.alarmNotifier" maxlength="50" show-word-limit />
       </el-form-item>
       <el-form-item label="锁时间(ms)" prop="lockTime" class="w450">
         <el-input v-model="formData.lockTime" maxlength="10" show-word-limit placeholder="30000~3600000ms之间" onkeyup="this.value=this.value.replace(/\D/g,'')" />
