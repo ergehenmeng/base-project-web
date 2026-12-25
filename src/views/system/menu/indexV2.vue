@@ -5,7 +5,16 @@
         <el-aside width="200px" class="left-menu">
           <el-scrollbar max-height="calc(100vh - 160px)">
             <div style="padding: 20px 20px 0 20px">
-              <el-tree :data="menuList" node-key="id" :props="props" @node-click="clickTree" :highlight-current="true" :expand-on-click-node="false" current-node-key="0" :default-expanded-keys="['0']">
+              <el-tree
+                :data="menuList"
+                node-key="id"
+                :props="props"
+                @node-click="clickTree"
+                :highlight-current="true"
+                :expand-on-click-node="false"
+                current-node-key="0"
+                :default-expanded-keys="['0']"
+              >
                 <template #default="{ node }">
                   <span class="custom-tree-node">
                     <span>{{ node.label }}</span>
@@ -39,7 +48,7 @@
                   </el-icon>
                 </template>
               </el-table-column>
-              <el-table-column prop="code" label="编码" width="60" />
+              <el-table-column prop="code" label="权限标示符" width="110" />
               <el-table-column prop="state" label="状态" width="80">
                 <template #default="scope">
                   <el-switch
@@ -58,7 +67,7 @@
               <el-table-column prop="grade" label="菜单类型" :formatter="formatter" width="100" />
               <el-table-column prop="displayState" label="菜单权限" :formatter="formatter" width="100" />
               <el-table-column prop="path" label="路由地址" />
-              <el-table-column prop="subPath" label="权限URL" min-width="100"/>
+              <el-table-column prop="subPath" label="权限URL" min-width="100" />
               <el-table-column prop="sort" label="排序" width="75">
                 <template #default="scope">
                   <el-input v-model="scope.row.sort" @change="handleSort(scope.row)" maxlength="3" :readonly="!sortAuth" onkeyup="this.value=this.value.replace(/\D/g,'')"></el-input>
@@ -202,6 +211,7 @@ const clickTree = (node) => {
   } else {
     buttonName.value = `【${node.title}】下添加菜单`;
   }
+  console.log(node);
   queryParams.pid = node.id;
   getPage();
 };

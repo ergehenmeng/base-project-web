@@ -4,21 +4,6 @@
       <el-form-item label="任务名称" prop="title" class="w450">
         <el-input v-model="formData.title" show-word-limit maxlength="30" />
       </el-form-item>
-      <el-form-item label="状态" prop="state">
-        <el-radio-group v-model="formData.state">
-          <el-radio label="启用" :value="true"></el-radio>
-          <el-radio label="禁用" :value="false"></el-radio>
-        </el-radio-group>
-      </el-form-item>
-      <el-form-item prop="log">
-        <template #label
-          ><span>日志记录<QuestionTip content="注意：针对执行频率高且业务逻辑简单的定时任务建议关闭日志记录" /> </span
-        ></template>
-        <el-radio-group v-model="formData.log">
-          <el-radio label="开启" :value="true"></el-radio>
-          <el-radio label="关闭" :value="false"></el-radio>
-        </el-radio-group>
-      </el-form-item>
       <el-form-item label="调用参数配置" prop="invokeArgs" class="w450">
         <el-input type="textarea" :autosize="{ minRows: 2, maxRows: 4 }" v-model="formData.invokeArgs" maxlength="300" show-word-limit />
       </el-form-item>
@@ -31,6 +16,19 @@
       </el-form-item>
       <el-form-item label="锁时间(ms)" prop="lockTime" class="w450">
         <el-input v-model="formData.lockTime" maxlength="10" show-word-limit placeholder="30000~3600000ms之间" onkeyup="this.value=this.value.replace(/\D/g,'')" />
+      </el-form-item>
+      <el-form-item label="状态" prop="state">
+        <el-radio-group v-model="formData.state">
+          <el-radio label="启用" :value="true"></el-radio>
+          <el-radio label="禁用" :value="false"></el-radio>
+        </el-radio-group>
+      </el-form-item>
+      <el-form-item prop="log">
+        <template #label><span>日志记录<QuestionTip content="注意：针对执行频率高且业务逻辑简单的定时任务建议关闭日志记录" /> </span></template>
+        <el-radio-group v-model="formData.log">
+          <el-radio label="开启" :value="true"></el-radio>
+          <el-radio label="关闭" :value="false"></el-radio>
+        </el-radio-group>
       </el-form-item>
       <el-form-item label="备注信息" prop="remark" class="w450">
         <el-input type="textarea" :autosize="{ minRows: 2, maxRows: 4 }" v-model="formData.remark" maxlength="100" show-word-limit />
