@@ -47,12 +47,12 @@ const useUserStore = defineStore(
       if (!isLogin.value) {
         return;
       }
+      isLogin.value = false;
+      user.value = null;
+      window.localStorage.clear();
+      window.sessionStorage.clear();
       // 表示主动退出
       logoutApi().finally(()=> {
-        user.value = null;
-        isLogin.value = false;
-        window.localStorage.clear();
-        window.sessionStorage.clear();
         router.replace('/login');
       });
     };

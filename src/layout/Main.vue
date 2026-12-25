@@ -56,8 +56,6 @@ onMounted(() => {
     permStore.perm.permList = permList;
     permStore.perm.menuList = menuList;
     ready.value = true;
-  }).catch(() => {
-    userStore.logout();
   });
 });
 
